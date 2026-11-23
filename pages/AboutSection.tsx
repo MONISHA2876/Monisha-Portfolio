@@ -67,19 +67,19 @@ export default function AboutSection() {
     return (
         <div
             ref={containerRef}
-            className="relative flex min-h-screen w-full flex-col overflow-hidden bg-[#050505] text-white gap-10 p-8 items-center justify-center"
+            className="relative flex min-h-svh w-full flex-col items-center justify-center gap-8 overflow-hidden bg-[#050505] px-5 py-20 text-white sm:px-8 md:gap-10 md:p-16"
         >
             <p
                 ref={eyebrowRef}
-                className="mx-auto text-sm uppercase tracking-[0.4em] text-neutral-400"
+                className="mx-auto text-xs uppercase tracking-[0.3em] text-neutral-400 sm:text-sm sm:tracking-[0.4em]"
             >
                 {EYEBROW.split(" ").map((w, i) => (
                     <W key={i}>{w}&nbsp;</W>
                 ))}
             </p>
 
-            <div className="flex">
-                <span ref={textRef} className="text-6xl font-normal leading-[1.2] geistMono">
+            <div className="flex w-full max-w-6xl justify-center">
+                <span ref={textRef} className="text-[1.65rem] font-normal leading-[1.25] sm:text-4xl md:text-5xl lg:text-6xl lg:leading-[1.2]">
                     {BIO.split(" ").map((w, i) => (
                         <W key={i}>{w}&nbsp;</W>
                     ))}

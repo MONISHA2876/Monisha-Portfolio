@@ -48,10 +48,10 @@ export default function HeroSection() {
   }, [text, isDeleting, wordIndex]);
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col overflow-hidden bg-[#050505] text-white">
+    <div className="relative flex min-h-svh w-full flex-col overflow-hidden bg-[#050505] text-white">
       {/* Blob 1 */}
       <div
-        className="absolute h-[450px] w-[550px] bg-white/[0.13] blur-[95px]"
+        className="absolute h-[280px] w-[320px] bg-white/[0.13] blur-[80px] md:h-[450px] md:w-[550px] md:blur-[95px]"
         style={{
           top: "-10%",
           left: "-5%",
@@ -62,7 +62,7 @@ export default function HeroSection() {
 
       {/* Blob 2 */}
       <div
-        className="absolute h-[380px] w-[420px] bg-white/[0.09] blur-[90px] mix-blend-screen"
+        className="absolute h-[240px] w-[260px] bg-white/[0.09] blur-[80px] mix-blend-screen md:h-[380px] md:w-[420px] md:blur-[90px]"
         style={{
           top: "-5%",
           right: "0%",
@@ -73,7 +73,7 @@ export default function HeroSection() {
 
       {/* Blob 3 */}
       <div
-        className="absolute h-[320px] w-[380px] bg-white/[0.06] blur-[100px] mix-blend-screen"
+        className="absolute h-[220px] w-[260px] bg-white/[0.06] blur-[90px] mix-blend-screen md:h-[320px] md:w-[380px] md:blur-[100px]"
         style={{
           top: "45%",
           left: "10%",
@@ -97,17 +97,17 @@ export default function HeroSection() {
       <div className="relative z-10 flex flex-1 flex-col ">
         <Header />
 
-        <main className="relative bottom-10 flex flex-1 flex-col items-center justify-center px-6 text-center">
-          <p className="mb-6 text-sm uppercase tracking-[0.4em] text-neutral-400">
+        <main className="relative flex flex-1 flex-col items-center justify-center px-5 pb-24 text-center sm:px-6 md:bottom-10 md:pb-0">
+          <p className="mb-4 text-xs uppercase tracking-[0.3em] text-neutral-400 sm:mb-6 sm:text-sm sm:tracking-[0.4em]">
             Software Engineer
           </p>
 
-          <h1 className="text-6xl font-bold leading-tight md:text-8xl">
+          <h1 className="text-4xl font-bold leading-tight sm:text-6xl md:text-7xl lg:text-8xl">
             Hi, I'm Monisha
           </h1>
 
-          <div className="mt-8 h-20 flex items-center justify-center">
-            <h2 className="text-3xl font-medium text-neutral-300 md:text-5xl">
+          <div className="mt-6 flex min-h-[7.5rem] items-start justify-center sm:min-h-[6rem] md:mt-8 md:h-20 md:min-h-0 md:items-center">
+            <h2 className="text-2xl font-medium text-neutral-300 sm:text-3xl md:text-4xl lg:text-5xl">
               I build{" "}
               <span className="text-white">
                 {text}
@@ -118,7 +118,7 @@ export default function HeroSection() {
 
         </main>
 
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 md:bottom-10">
             <div className="flex flex-col items-center">
                 <span className="mb-3 text-[11px] uppercase tracking-[0.4em] text-neutral-400">
                     Scroll

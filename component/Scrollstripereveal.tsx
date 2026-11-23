@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useMotionValue, MotionValue } from "framer-motion";
-import { Code2, Blocks, Cpu, ArrowUpRight, type LucideIcon, Plus } from "lucide-react";
+import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
+import { Code2, Blocks, Cpu, type LucideIcon, Plus } from "lucide-react";
 
 const STRIPE_COUNT = 5;
 const STRIPE_DURATION = 0.28;
@@ -134,7 +134,7 @@ function Card({
     <motion.div
       style={{ rotateX, y, scale, opacity, transformPerspective: 1400 }}
       whileHover={{ y: -8 }}
-      className="group relative mx-auto w-full max-w-sm min-h-[50vh] overflow-hidden rounded-[28px] border border-neutral-200/80 bg-white p-6 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.06)]"
+      className="group relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-neutral-200/80 bg-white p-4 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.06)] sm:rounded-[28px] md:min-h-[50vh] md:p-6"
     >
       {/* top row: index number + icon chip */}
       <div className="flex items-center justify-between">
@@ -147,7 +147,7 @@ function Card({
       </div>
 
       {/* title + subtitle */}
-      <h3 className="mt-5 text-2xl font-normal leading-tight tracking-tight text-neutral-700">
+      <h3 className="mt-2 text-lg font-normal leading-tight tracking-tight text-neutral-700 md:mt-5 md:text-2xl">
         {title}
       </h3>
       <p className="mt-1 text-[11px] font-normal tracking-[0.12em] text-neutral-400 uppercase">
@@ -155,13 +155,13 @@ function Card({
       </p>
 
       {/* description */}
-      <p className="mt-3 max-w-[85%] text-sm leading-tight text-neutral-500">
+      <p className="mt-2 hidden max-w-[85%] text-sm leading-tight text-neutral-500 sm:block md:mt-3">
         {description}
       </p>
 
       {/* decorative icon watermark (bottom-right, replaces 3D render) */}
       <Icon
-        className="pointer-events-none absolute -bottom-8 -right-8 h-36 w-36 rotate-[8deg] text-neutral-100"
+        className="pointer-events-none absolute -bottom-8 -right-8 h-24 w-24 rotate-[8deg] text-neutral-100 md:h-36 md:w-36"
         strokeWidth={1}
       />
 
@@ -172,7 +172,7 @@ function Card({
 
       {/* tags row */}
       {tags && (
-        <div className="mt-6 flex flex-wrap items-center gap-2">
+        <div className="mt-3 flex flex-wrap items-center gap-2 md:mt-6">
           {tags.map((tag) => (
             <span
               key={tag}
@@ -212,7 +212,7 @@ function LightContent({
   );
 
   return (
-    <div className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-10 px-6 md:gap-14">
+    <div className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-5 px-4 sm:gap-8 sm:px-6 md:gap-14">
       <div className="flex flex-col items-center gap-3 text-center">
         <motion.h2
           style={{
@@ -229,7 +229,7 @@ function LightContent({
             opacity: headingOpacity,
             willChange: "transform, opacity",
           }}
-          className="text-3xl font-normal leading-tight tracking-tight text-neutral-700 md:text-6xl"
+          className="text-3xl font-normal leading-tight tracking-tight text-neutral-700 sm:text-5xl md:text-6xl"
         >
           What I <span className="font-serif italic font-normal">Build</span>
         </motion.h2>
@@ -239,13 +239,13 @@ function LightContent({
             opacity: headingOpacity,
             willChange: "transform, opacity",
           }}
-           className="max-w-md text-sm text-neutral-500 md:text-base">
+           className="hidden max-w-md text-sm text-neutral-500 sm:block md:text-base">
           A mix of code, design and curiosity — building products that are useful, beautiful, and a little ahead of time.
         </motion.h2>
       </div>
 
       <div
-        className="grid w-full max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3"
+        className="grid w-full max-w-5xl grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3 md:gap-6"
         style={{
           perspective: 1400,
           transformStyle: "preserve-3d",
@@ -316,7 +316,7 @@ export default function ScrollStripeReveal({
 
   return (
     <div ref={containerRef} className="relative h-[450vh]">
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-black">
+      <div className="sticky top-0 h-svh w-full overflow-hidden bg-black">
       
         <div className="absolute inset-0 z-0 bg-neutral-100" />
  
@@ -328,12 +328,12 @@ export default function ScrollStripeReveal({
 
         <motion.div
           style={{ opacity: heroOpacity, y: heroY, visibility: heroVisibility }}
-          className="pointer-events-none absolute inset-0 z-30 grid grid-cols-1 gap-y-16 p-16 text-white md:grid-cols-2 md:p-36"
+          className="pointer-events-none absolute inset-0 z-30 grid grid-cols-1 gap-y-4 p-6 pt-10 text-white sm:p-10 md:grid-cols-2 md:gap-y-16 md:p-36"
         >
           <div className="flex items-start">
             <AnimatedWords
               text="Building products with purpose."
-              className="text-md md:text-lg leading-tight max-w-xs uppercase"
+              className="max-w-xs text-sm uppercase leading-tight sm:text-base md:text-lg"
             />
           </div>
 
@@ -341,7 +341,7 @@ export default function ScrollStripeReveal({
             <div className="max-w-md md:text-right">
               <AnimatedWords
                 text="Beyond coding, I enjoy exploring astronomy, creating art and craft & diving into emerging technologies that challenge the way we think."
-                className="text-base md:text-lg text-neutral-300 leading-relaxed"
+                className="text-sm leading-relaxed text-neutral-300 sm:text-base md:text-lg"
               />
             </div>
           </div>
@@ -349,7 +349,7 @@ export default function ScrollStripeReveal({
           <div className="flex items-end">
             <AnimatedWords
               text="Learning something new every day."
-              className="text-md md:text-lg text-neutral-400 max-w-2xs uppercase"
+              className="max-w-2xs text-sm uppercase text-neutral-400 sm:text-base md:text-lg"
             />
           </div>
         </motion.div>

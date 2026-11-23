@@ -75,7 +75,7 @@ function ProjectCard({
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="flex h-screen w-[50vw] shrink-0 items-center justify-center px-8 lg:px-12 border-2 border-neutral-300 border-l-0">
+    <div className="flex h-svh w-screen shrink-0 items-center justify-center border-2 border-l-0 border-neutral-300 px-5 sm:px-8 md:w-[50vw] lg:px-12">
       <a
         href={project.link ?? "#"}
         target={project.link ? "_blank" : undefined}
@@ -138,21 +138,21 @@ function ProjectCard({
             delay: 0.15,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="mt-6 flex items-start justify-between gap-8"
+          className="mt-4 flex flex-col items-start justify-between gap-5 md:mt-6 md:flex-row md:gap-8"
         >
           {/* Title + Description */}
-          <div className="max-w-[60%]">
-            <h3 className="text-2xl font-normal leading-tight tracking-tight text-neutral-900 md:text-3xl">
+          <div className="md:max-w-[60%]">
+            <h3 className="text-xl font-normal leading-tight tracking-tight text-neutral-900 sm:text-2xl md:text-3xl">
               {project.title}
             </h3>
 
-            <p className="mt-3 max-w-md text-sm leading-[1.4] text-neutral-500 md:text-base">
+            <p className="mt-2 max-w-md text-sm leading-[1.4] text-neutral-500 md:mt-3 md:text-base">
               {project.description}
             </p>
           </div>
 
           {/* Explore Project */}
-          <div className="shrink-0 pt-1">
+          <div className="shrink-0 md:pt-1">
             <div className="flex min-w-[150px] items-center justify-between gap-6 border-b border-neutral-400 pb-3 text-[11px] uppercase tracking-[0.12em] text-neutral-700 transition-colors duration-300 group-hover:border-neutral-900">
               <span>Explore Project</span>
 
@@ -169,48 +169,46 @@ function ProjectCard({
 
 export default function SelectedWork() {
   const sectionRef = useRef<HTMLElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
+    const sticky = stickyRef.current;
     const track = trackRef.current;
 
-    if (!section || !track) return;
+    if (!section || !sticky || !track) return;
 
     let ticking = false;
 
+    // Section height = horizontal distance to travel + one viewport,
+    // so the scroll speed feels right on every screen size.
+    const measure = () => {
+      const viewW = sticky.clientWidth;
+      const viewH = sticky.clientHeight;
+      const travel = Math.max(track.scrollWidth - viewW, 0);
+      section.style.height = `${travel + viewH}px`;
+    };
+
     const updateTrack = () => {
-      const rect = section.getBoundingClientRect();
+      ticking = false;
 
-      const sectionTop = window.scrollY + rect.top;
-      const sectionHeight = section.offsetHeight;
-      const viewportHeight = window.innerHeight;
-
-      const scrollableDistance = sectionHeight - viewportHeight;
+      const viewW = sticky.clientWidth;
+      const viewH = sticky.clientHeight;
+      const travel = Math.max(track.scrollWidth - viewW, 0);
+      const scrollableDistance = section.offsetHeight - viewH;
 
       if (scrollableDistance <= 0) {
         track.style.transform = "translate3d(0, 0, 0)";
         return;
       }
 
-      // How far we have scrolled inside this section
+      const sectionTop = window.scrollY + section.getBoundingClientRect().top;
       const currentScroll = window.scrollY - sectionTop;
 
-      // 0 → 1
-      const progress = Math.min(
-        Math.max(currentScroll / scrollableDistance, 0),
-        1
-      );
+      const progress = Math.min(Math.max(currentScroll / scrollableDistance, 0), 1);
 
-      // Total horizontal distance
-      const maxTranslate =
-        track.scrollWidth - window.innerWidth;
-
-      const translateX = -(progress * maxTranslate);
-
-      track.style.transform = `translate3d(${translateX}px, 0, 0)`;
-
-      ticking = false;
+      track.style.transform = `translate3d(${-(progress * travel)}px, 0, 0)`;
     };
 
     const onScroll = () => {
@@ -220,63 +218,49 @@ export default function SelectedWork() {
       }
     };
 
-    window.addEventListener("scroll", onScroll, {
-      passive: true,
-    });
+    const onResize = () => {
+      measure();
+      updateTrack();
+    };
 
-    window.addEventListener("resize", updateTrack);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
 
-    updateTrack();
+    const ro = new ResizeObserver(onResize);
+    ro.observe(track);
+
+    onResize();
 
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", updateTrack);
+      window.removeEventListener("resize", onResize);
+      ro.disconnect();
     };
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="relative h-[300vh] w-full bg-neutral-100 text-neutral-900 md:h-[300vh]"
+      className="relative h-[400vh] w-full bg-neutral-100 text-neutral-900"
     >
       {/* Sticky viewport */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
+      <div ref={stickyRef} className="sticky top-0 h-svh w-full overflow-hidden">
         {/* Horizontal track */}
-        <div
-          ref={trackRef}
-          className="flex h-screen w-max will-change-transform"
-        >
-
-          <div className="flex h-screen w-[50vw] shrink-0 items-center justify-center border-2 gap-4 flex-col border-neutral-300">
-            <h3 className="text-3xl font-normal leading-tight tracking-tight text-neutral-700 md:text-6xl">
-              Selected Work<br/>& explorations
+        <div ref={trackRef} className="flex h-svh w-max will-change-transform">
+          <div className="flex h-svh w-screen shrink-0 flex-col items-center justify-center gap-6 border-2 border-neutral-300 px-6 text-center md:w-[50vw] md:gap-4">
+            <h3 className="text-4xl font-normal leading-tight tracking-tight text-neutral-700 md:text-5xl lg:text-6xl">
+              Selected Work<br />& explorations
             </h3>
             <ViewProjectsButton text="View All Projects" />
           </div>
 
-          <ProjectCard
-            project={projects[0]}
-            index={0}
-          />
+          {projects.map((project, i) => (
+            <ProjectCard key={project.title} project={project} index={i} />
+          ))}
 
-          <ProjectCard
-            project={projects[1]}
-            index={1}
-          />
-
-          <ProjectCard
-            project={projects[2]}
-            index={2}
-          />
-
-          <ProjectCard
-            project={projects[3]}
-            index={3}
-          />
-
-          <div className="flex flex-col h-screen p-10 w-[50vw] shrink-0 items-center justify-center border-2 border-neutral-300 border-l-0">
-            <h3 className="text-xl text-center font-normal leading-tight tracking-tight text-neutral-700 md:text-3xl mb-8">
-              A collection of digital products,<br/> & explorations shaped by<br/>technology & curiosity.
+          <div className="flex h-svh w-screen shrink-0 flex-col items-center justify-center border-2 border-l-0 border-neutral-300 p-6 sm:p-10 md:w-[50vw]">
+            <h3 className="mb-8 text-center text-xl font-normal leading-tight tracking-tight text-neutral-700 md:text-2xl lg:text-3xl">
+              A collection of digital products,<br /> & explorations shaped by<br />technology & curiosity.
             </h3>
             <ViewProjectsButton text="View All Projects" />
           </div>
