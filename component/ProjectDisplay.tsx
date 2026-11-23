@@ -167,6 +167,84 @@ function ProjectCard({
   );
 }
 
+/* ---------- Phones: stacked cards that slide over each other ---------- */
+function StackCard({ project, index }: { project: Project; index: number }) {
+  return (
+    <div
+      className="sticky w-screen"
+      style={{ top: `${ 28 + index * 14}px` }}
+    >
+      <a
+        href={project.link ?? "#"}
+        target={project.link ? "_blank" : undefined}
+        rel={project.link ? "noopener noreferrer" : undefined}
+        className="group flex min-h-[calc(100svh-120px)] flex-col border-2 w-screen border-neutral-300 bg-white p-4 shadow-[0_-12px_30px_-12px_rgba(0,0,0,0.18)]"
+      >
+        <div className="mb-3 flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-neutral-400">
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <span>
+            {project.category}
+            {project.year ? ` · ${project.year}` : ""}
+          </span>
+        </div>
+
+        <div className="relative w-full overflow-hidden">
+          <Image
+            width={800}
+            height={600}
+            quality={90}
+            priority={index === 0}
+            src={project.image}
+            alt={project.title}
+            className="aspect-[1.55/1] w-full object-cover object-left"
+          />
+          <div className="pointer-events-none absolute inset-[5%] border border-white/40" />
+        </div>
+
+        <h3 className="mt-5 text-2xl font-normal leading-tight tracking-tight text-neutral-900">
+          {project.title}
+        </h3>
+        <p className="mt-2 text-sm leading-[1.45] text-neutral-500">
+          {project.description}
+        </p>
+
+        <div className="mt-auto pt-6">
+          <div className="flex items-center justify-between border-b border-neutral-400 pb-3 text-[11px] uppercase tracking-[0.12em] text-neutral-700">
+            <span>Explore Project</span>
+            <span className="text-base leading-none">→</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  );
+}
+
+function MobileStack() {
+  return (
+    <div className="  pb-24 md:hidden">
+      <div className="flex flex-col items-center gap-5 pt-4 text-center h-[50vh]">
+        <h3 className="text-4xl font-normal leading-tight tracking-tight text-neutral-700">
+          Selected Work<br />& explorations
+        </h3>
+        <ViewProjectsButton text="View All Projects" />
+      </div>
+
+      <div className="flex flex-col gap-6">
+        {projects.map((project, i) => (
+          <StackCard key={project.title} project={project} index={i} />
+        ))}
+      </div>
+
+      <div className="flex flex-col items-center pt-16 text-center">
+        <h3 className="mb-6 text-xl font-normal leading-tight tracking-tight text-neutral-700">
+          A collection of digital products,<br /> & explorations shaped by<br />technology & curiosity.
+        </h3>
+        <ViewProjectsButton text="View All Projects" />
+      </div>
+    </div>
+  );
+}
+
 export default function SelectedWork() {
   const sectionRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
@@ -239,9 +317,11 @@ export default function SelectedWork() {
   }, []);
 
   return (
+    <>
+    <MobileStack />
     <section
       ref={sectionRef}
-      className="relative h-[400vh] w-full bg-neutral-100 text-neutral-900"
+      className="relative hidden h-[400vh] w-full bg-neutral-100 text-neutral-900 md:block"
     >
       {/* Sticky viewport */}
       <div ref={stickyRef} className="sticky top-0 h-svh w-full overflow-hidden">
@@ -267,5 +347,6 @@ export default function SelectedWork() {
         </div>
       </div>
     </section>
+    </>
   );
 }
