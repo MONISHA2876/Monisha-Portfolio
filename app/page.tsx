@@ -11,15 +11,21 @@ import Footer from "@/component/Footer";
 export default function Home() {
   return (
     <SmoothScroll>
-      <HeroSection />
+      <div id="home">
+        <HeroSection />
+      </div>
       <Divider />
-      <AboutSection />
+      <div id="about">
+        <AboutSection />
+      </div>
       <Scrollstripereveal />
-      <div className="pt-40 bg-neutral-100">
+      <div id="projects" className="bg-neutral-100 pt-20 md:pt-40">
         <SelectedWork />
       </div>
       <CollaborationSection />
-      <Contact />
+      <div id="contact">
+        <Contact />
+      </div>
       <Footer />
     </SmoothScroll>
   );
