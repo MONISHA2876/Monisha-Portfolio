@@ -26,7 +26,7 @@ export default function HeroSection() {
       />
 
       <div className="relative z-10 flex flex-1 flex-col ">
-        <Header />
+        <div></div>
 
         <main className="relative flex flex-1 flex-col items-center justify-center px-5 pb-24 text-center sm:px-6 md:bottom-10 md:pb-0">
           <p className="mb-4 select-none text-xs uppercase tracking-[0.3em] text-neutral-400 sm:mb-6 sm:text-sm sm:tracking-[0.4em]">
