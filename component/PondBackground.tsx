@@ -293,7 +293,6 @@ export default function PondBackground({ className = "" }: { className?: string 
       canvas.removeEventListener("webglcontextlost", onLost);
       gl.deleteTexture(tex); gl.deleteBuffer(buf);
       gl.deleteProgram(prog); gl.deleteShader(vs); gl.deleteShader(fs);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
   }, []);
 
