@@ -33,15 +33,12 @@ export default function HeroSection() {
             Software Engineer
           </p>
 
-          <h1 className="text-6xl select-none font-bold leading-tight sm:text-6xl md:text-7xl lg:text-8xl">
+          <h1 className="text-6xl select-none font-bold leading-tight sm:text-6xl md:text-7xl lg:text-8xl md:mb-4">
             Hi, I'm Monisha
           </h1>
-
-          <div className="mt-6 flex min-h-[7.5rem] items-start justify-center sm:min-h-[6rem] md:mt-8 md:h-20 md:min-h-0 md:items-center">
-            <h2 className="font-light font-serif select-none text-neutral-300 sm:text-3xl md:text-4xl lg:text-5xl">
-              <em>ideas,</em> taking shape
-            </h2>
-          </div>
+          <h2 className="font-light font-serif select-none text-neutral-300 text-3xl md:text-4xl lg:text-5xl">
+            <em>ideas,</em> taking shape
+          </h2>
 
         </main>
 
