@@ -7,6 +7,7 @@ import SelectedWork from "@/component/ProjectDisplay";
 import CollaborationSection from "@/component/Divider2";
 import Footer from "@/component/Footer";
 import Header from "@/component/Header";
+import ContactSection from "@/component/ContactSection";
 
 export default function Home() {
   return (
@@ -21,13 +22,16 @@ export default function Home() {
       <div id="about">
         <AboutSection />
       </div>
-      <Scrollstripereveal />
+      {/* <Scrollstripereveal /> */}
       <div id="projects" className="bg-neutral-100 pt-20 md:pt-40">
         <SelectedWork />
       </div>
-      <CollaborationSection />
+      {/* <CollaborationSection /> */}
       <div id="contact">
-        
+        <ContactSection />
+      </div>
+      <div className="h-50 bg-[#050809]">
+
       </div>
       <Footer />
     </SmoothScroll>
