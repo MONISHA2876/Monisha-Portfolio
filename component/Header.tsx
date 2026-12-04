@@ -25,7 +25,7 @@ export default function Header() {
                             alt="Monisha Singh"
                             width={50}
                             height={50}
-                            className="h-10 w-10 rounded-full object-cover sm:h-[50px] sm:w-[50px]"
+                            className="h-10 w-10 rounded-full object-cover sm:h-12.5 sm:w-12.5"
                         />
                         <div className="animate-blink relative right-4 h-3 w-3 rounded-full bg-green-400 sm:right-5" />
                     </div>

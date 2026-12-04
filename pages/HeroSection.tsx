@@ -14,7 +14,7 @@ export default function HeroSection() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,8,9,0.6)_0%,rgba(5,8,9,0.2)_50%,transparent_75%)]" />
 
       {/* Bottom Fade */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/70" />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-transparent via-transparent to-black/70" />
 
       {/* Grain */}
       <div

@@ -12,7 +12,7 @@ import Header from "@/component/Header";
 export default function Home() {
   return (
     <SmoothScroll>
-      <div className="z-10 sticky top-0 h-0 overflow-visible">
+      <div className="z-100 sticky top-0 h-0 overflow-visible">
         <Header />
       </div>
       <div id="home">

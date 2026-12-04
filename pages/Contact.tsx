@@ -1,4 +1,3 @@
-import ContactModel from '@/component/ContactModel';
 
 const field =
     'mt-1.5 mb-4 w-full rounded-md border-0 bg-gray-800 p-3 text-base text-white placeholder:text-xs focus:outline-none focus:ring-1 focus:ring-white/40 sm:p-2 sm:text-sm';
@@ -20,7 +19,7 @@ export default function Contact() {
                 </div>
                 <div id="3D_Model" className="w-full lg:max-w-md">
                     <figure className="h-[55vh] w-full sm:h-[60vh] lg:h-[70vh]">
-                        <ContactModel />
+                        
                     </figure>
                 </div>
             </div>

@@ -393,7 +393,7 @@ export default function LakeBedBackground({ className = "" }: { className?: stri
       <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#050809,#14241d_45%,#2a2d1c)]" />
       {!fallback && <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />}
       {/* Blends into the koi-pond hero above */}
-      <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-[#050809] to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-1/3 bg-linear-to-b from-[#050809] to-transparent" />
     </div>
   );
 }

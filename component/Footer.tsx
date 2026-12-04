@@ -4,11 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Mail } from "lucide-react";
 import LakeBedBackground from "./LakeBedBackground";
 
-// TODO-free config: replace these three values with your real details.
-const EMAIL = "monisha@example.com";
-const GITHUB = "https://github.com/your-username";
-const LINKEDIN = "https://www.linkedin.com/in/your-username";
-
 function GithubIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden>
@@ -26,9 +21,9 @@ function LinkedinIcon() {
 }
 
 const socials = [
-  { label: "GitHub", href: GITHUB, icon: <GithubIcon />, external: true },
-  { label: "LinkedIn", href: LINKEDIN, icon: <LinkedinIcon />, external: true },
-  { label: "Email", href: `mailto:${EMAIL}`, icon: <Mail size={20} strokeWidth={1.8} />, external: false },
+  { label: "GitHub", href: "https://github.com/MONISHA2876", icon: <GithubIcon />, external: true },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/monisha-singh-tech/", icon: <LinkedinIcon />, external: true },
+  { label: "Email", href: `mailto:monishasingh06@gmail.com`, icon: <Mail size={20} strokeWidth={1.8} />, external: false },
 ];
 
 export default function Footer() {
@@ -64,7 +59,7 @@ export default function Footer() {
 
       {/* Keeps text readable over the lit sand */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(5,8,9,0.55)_0%,rgba(5,8,9,0.15)_55%,transparent_80%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-black/60 to-transparent" />
 
       <div className="relative z-10 mx-auto h-screen flex w-full max-w-6xl flex-1 flex-col px-5 pb-8 pt-24 sm:px-8 md:pt-32 [text-shadow:0_2px_18px_rgba(0,0,0,0.6)]">
         {/* CTA */}
