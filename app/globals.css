@@ -29,8 +29,8 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 12px;
-    height: 12px;
+    width: 16px;
+    height: 16px;
     background-color: #ffffff;
     border-radius: 50%;
     pointer-events: none; /* Allows clicks to pass through */
@@ -42,8 +42,8 @@
   }
 
   .custom-cursor.hovered {
-    width: 36px;
-    height: 36px;
+    width: 52px;
+    height: 52px;
   }
 }
 

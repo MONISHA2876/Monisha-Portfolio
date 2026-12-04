@@ -2,9 +2,7 @@ import Divider from "@/component/Divider";
 import AboutSection from "@/pages/AboutSection";
 import HeroSection from "@/pages/HeroSection";
 import SmoothScroll from "@/providers/SmoothScroll";
-import Scrollstripereveal from "@/component/Scrollstripereveal";
 import SelectedWork from "@/component/ProjectDisplay";
-import CollaborationSection from "@/component/Divider2";
 import Footer from "@/component/Footer";
 import Header from "@/component/Header";
 import ContactSection from "@/component/ContactSection";
@@ -22,11 +20,9 @@ export default function Home() {
       <div id="about">
         <AboutSection />
       </div>
-      {/* <Scrollstripereveal /> */}
-      <div id="projects" className="bg-neutral-100 pt-20 md:pt-40">
+      <div id="projects" className="bg-[#050809] py-20 md:pt-40">
         <SelectedWork />
       </div>
-      {/* <CollaborationSection /> */}
       <div id="contact">
         <ContactSection />
       </div>
