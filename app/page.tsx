@@ -4,14 +4,14 @@ import HeroSection from "@/pages/HeroSection";
 import SmoothScroll from "@/providers/SmoothScroll";
 import SelectedWork from "@/component/ProjectDisplay";
 import Footer from "@/component/Footer";
-import Header from "@/component/Header";
+import AutoHideHeader from "@/component/AutoHideHeader";
 import ContactSection from "@/component/ContactSection";
 
 export default function Home() {
   return (
     <SmoothScroll>
       <div className="z-100 sticky top-0 h-0 overflow-visible">
-        <Header />
+        <AutoHideHeader />
       </div>
       <div id="home">
         <HeroSection />
