@@ -5,7 +5,6 @@ import SmoothScroll from "@/providers/SmoothScroll";
 import Scrollstripereveal from "@/component/Scrollstripereveal";
 import SelectedWork from "@/component/ProjectDisplay";
 import CollaborationSection from "@/component/Divider2";
-import Contact from "@/pages/Contact";
 import Footer from "@/component/Footer";
 import Header from "@/component/Header";
 
@@ -28,7 +27,7 @@ export default function Home() {
       </div>
       <CollaborationSection />
       <div id="contact">
-        <Contact />
+        
       </div>
       <Footer />
     </SmoothScroll>
